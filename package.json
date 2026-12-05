@@ -1,0 +1,9 @@
+{
+  "name": "tamilyogi-relay",
+  "version": "1.0.0",
+  "description": "Domain-resilient TamilYogi stream relay for Nuvio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

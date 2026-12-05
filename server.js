@@ -77,11 +77,12 @@ const server = http.createServer(async (req, res) => {
       const dom = await resolveActiveDomain();
       const html = await fetchText(`${dom}/?s=${encodeURIComponent(q)}`);
       const matches = [];
-      const re = /<a[^>]+href="(https?:\/\/[^"]+)"[^>]*title="([^"]+)"/gi;
+      const re = /<a[^>]+href="(https?:\/\/[^"]+)"[^>]*>([^<]{3,120})<\/a>/gi;
       let m;
       while ((m = re.exec(html)) !== null && matches.length < 15) {
-        if (!m[1].includes("/category/") && !m[1].includes("/tag/")) {
-          matches.push({ title: m[2], url: m[1] });
+        const href = m[1], text = m[2].trim();
+        if (!href.includes("/category/") && !href.includes("/tag/") && !href.includes("/page/") && text.toLowerCase().includes(q.toLowerCase())) {
+          matches.push({ title: text, url: href });
         }
       }
       return sendJson(res, { domain: dom, results: matches });
